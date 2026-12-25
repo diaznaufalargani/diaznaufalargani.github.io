@@ -142,6 +142,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grades .d span{font-weight:600}
 .grades .d span::before,.mark::before{content:"";position:absolute;left:0;top:.36em;width:.6rem;height:.6rem;border-radius:3px;background:var(--hi)}
 .now{border-style:dashed}
+.grades p+p{margin-top:.6rem}
 .now p{color:var(--muted);line-height:1.4;margin-top:.5rem}
 
 /* Karya */
