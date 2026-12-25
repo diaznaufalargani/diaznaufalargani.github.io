@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://prixanss.github.io/sitemap.xml
+Sitemap: https://diaznaufalargani.github.io/sitemap.xml

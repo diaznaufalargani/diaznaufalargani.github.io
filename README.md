@@ -1,6 +1,6 @@
 # Portfolio of Diaz Naufal Argani
 
-Source code of **[prixanss.github.io](https://prixanss.github.io/)**: eight data analysis case studies in Indonesian, with interactive charts, PDF decks and a CV.
+Source code of **[diaznaufalargani.github.io](https://diaznaufalargani.github.io/)**: eight data analysis case studies in Indonesian, with interactive charts, PDF decks and a CV.
 
 ![Preview of the portfolio site](gambar/pratinjau.jpg)
 
