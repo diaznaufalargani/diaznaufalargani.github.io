@@ -382,6 +382,9 @@ dialog.box-img::backdrop{background:rgba(8,16,28,.86)}
   .rows li{padding:.36rem 0}
   .panel{margin-top:.8rem}
   #nilai .stats{margin-top:1rem}
+  .grades .rows li{padding:.22rem 0}
+  .grades .box{padding:.75rem 1.2rem}
+  .now p{margin-top:.3rem}
   .works{grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-top:1rem}
   .work,.works:not(.filtered) .work:nth-child(-n+2){grid-column:span 1;height:16.6rem}
   .works:not(.filtered) .work:nth-child(-n+2) .lab,.lab{min-height:8.6rem;padding:.8rem 1rem}
