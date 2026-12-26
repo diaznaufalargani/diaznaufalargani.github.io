@@ -1,4 +1,5 @@
 (() => {
+  const EN = document.documentElement.lang === 'en', L = (id, en) => EN ? en : id, LOKAL = EN ? 'en-US' : 'id-ID';
   const root = document.documentElement, body = document.body;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -22,7 +23,7 @@
   const hideTip = () => tip.classList.remove('on');
   addEventListener('scroll', hideTip, { passive: true });
   const fmt = (v, c) => {
-    const s = Math.abs(v).toLocaleString('id-ID', { minimumFractionDigits: c.f, maximumFractionDigits: c.f });
+    const s = Math.abs(v).toLocaleString(LOKAL, { minimumFractionDigits: c.f, maximumFractionDigits: c.f });
     return (v < 0 ? '−' : c.p ? '+' : '') + (c.a || '') + s + (c.z || '');
   };
 
@@ -55,7 +56,7 @@
     const vals = c.d.flatMap(r => [r[1], r[2]]), step = 1000, lo = Math.floor(Math.min(...vals) / step) * step - step, hi = Math.ceil(Math.max(...vals) / step) * step;
     const x = i => L + i * (W - L - R) / (c.d.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${c.t}. ${c.r}` });
-    for (let v = lo; v <= hi; v += step) svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), s('text', { x: L - 8, y: y(v) + 5, 'text-anchor': 'end' }, v.toLocaleString('id-ID')));
+    for (let v = lo; v <= hi; v += step) svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), s('text', { x: L - 8, y: y(v) + 5, 'text-anchor': 'end' }, v.toLocaleString(LOKAL)));
     c.d.forEach((r, i) => { if (W > 430 || i % 2 === 0) svg.append(s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }, r[0])); });
     const cross = s('line', { y1: T, y2: H - B, stroke: 'var(--muted)', opacity: 0 }); svg.append(cross);
     [[1, 'var(--ink)'], [2, 'var(--c-hi)']].forEach(([k, col]) => {
@@ -75,14 +76,14 @@
   function table(c) {
     const d = el('details'), sc = el('div', 'scroll'), t = el('table'), hd = t.createTHead().insertRow(), tb = t.createTBody();
     const note = !c.s && c.d.some(r => r[3]);
-    ['Kelompok', ...(c.s || ['Nilai']), ...(note ? ['Keterangan'] : [])].forEach(h => { const th = el('th', '', h); th.scope = 'col'; hd.append(th); });
+    [L('Kelompok', 'Group'), ...(c.s || [L('Nilai', 'Value')]), ...(note ? [L('Keterangan', 'Note')] : [])].forEach(h => { const th = el('th', '', h); th.scope = 'col'; hd.append(th); });
     c.d.forEach(r => { const tr = tb.insertRow(); [r[0], fmt(r[1], c), ...(c.s ? [fmt(r[2], c)] : note ? [r[3] || ''] : [])].forEach(v => { tr.insertCell().textContent = v; }); });
-    sc.append(t); d.append(el('summary', '', 'Lihat tabel data'), sc); return d;
+    sc.append(t); d.append(el('summary', '', L('Lihat tabel data', 'View data table')), sc); return d;
   }
 
   $$('.viz').forEach(box => {
     const set = GRAFIK[box.dataset.viz]; if (!set) return;
-    const tabs = el('div', 'tabs'), out = el('div'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Pilih sisi data'); out.setAttribute('aria-live', 'polite');
+    const tabs = el('div', 'tabs'), out = el('div'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', L('Pilih sisi data', 'Choose a view of the data')); out.setAttribute('aria-live', 'polite');
     let now = 0, width = 0;
     const draw = () => {
       const c = set[now], plot = el('div', 'plot');
@@ -101,11 +102,12 @@
   });
 
   /* Halaman studi kasus memakai alamat #karya-... */
-  const cases = $$('.case'), links = $$('.nav a, .dock a'), title = document.title;
+  const cases = $$('.case'), links = $$('.nav a, .dock a'), title = document.title, lain = $('.lang a:not([aria-current])');
   const mark = id => links.forEach(a => { const on = a.hash === '#' + id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   function route(first) {
     const h = decodeURIComponent(location.hash.slice(1)), c = cases.find(x => x.id === h);
     body.classList.toggle('in-case', !!c); hideTip();
+    lain.hash = location.hash; // ganti bahasa tanpa pindah bagian
     cases.forEach(x => x.classList.toggle('on', x === c));
     document.title = c ? `${c.dataset.judul} | Diaz Naufal Argani` : title;
     if (c) { scrollTo({ top: 0, behavior: 'instant' }); mark('karya'); if (!first) $('h2', c).focus({ preventScroll: true }); return; }
@@ -123,7 +125,7 @@
     $$('.filter .chip').forEach(x => x.setAttribute('aria-pressed', x === b));
     $$('.work', grid).forEach(w => { const ok = !k || w.dataset.alat.split(' ').includes(k); w.hidden = !ok; n += ok; });
     grid.classList.toggle('filtered', !!k);
-    count.textContent = `${n} studi kasus ditampilkan`;
+    count.textContent = L(`${n} studi kasus ditampilkan`, `${n} case studies shown`);
   }));
 
   /* Perbesar gambar */
@@ -139,7 +141,7 @@
   /* Salin email */
   $$('[data-salin]').forEach(b => b.addEventListener('click', async () => {
     const asal = b.textContent;
-    try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = 'Tersalin'; } catch (e) { b.textContent = 'Salin manual'; }
+    try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = L('Tersalin', 'Copied'); } catch (e) { b.textContent = L('Salin manual', 'Copy manually'); }
     setTimeout(() => { b.textContent = asal; }, 1800);
   }));
 })();
